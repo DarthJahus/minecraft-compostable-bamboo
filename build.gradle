@@ -11,15 +11,11 @@ base {
 }
 
 repositories {
-    // Loom ajoute déjà les dépôts nécessaires
 }
 
 dependencies {
-    // To change the versions see the gradle.properties file
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-
-    // Fabric API
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
 
@@ -37,8 +33,7 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 java {
-    withSourcesJar()
-
+    // withSourcesJar()
     sourceCompatibility = JavaVersion.VERSION_25
     targetCompatibility = JavaVersion.VERSION_25
 }
@@ -52,7 +47,10 @@ jar {
     }
 }
 
-// configure the maven publication
+tasks.named('jar', Jar).configure {
+    archiveClassifier.set('fabric')
+}
+
 publishing {
     publications {
         create("mavenJava", MavenPublication) {
@@ -61,6 +59,5 @@ publishing {
     }
 
     repositories {
-        // Add repositories to publish to here.
     }
 }
