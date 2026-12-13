@@ -8,11 +8,13 @@ version="${mod_version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
 description='''${mod_description}'''
+logoFile = "assets/compostable-bamboo/icon.png"
+logoBlur = false
 
 [[dependencies.${mod_id}]]
 	modId="neoforge"
 	type="required"
-	versionRange="[26.3,)"
+	versionRange="${neo_version_range}"
 	ordering="NONE"
 	side="BOTH"
 

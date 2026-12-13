@@ -5,6 +5,14 @@ plugins {
 	id 'idea'
 }
 
+tasks.named('wrapper') {
+	gradleVersion = "9.2.1"
+}
+
+tasks.named('wrapper', Wrapper).configure {
+	distributionType = Wrapper.DistributionType.BIN
+}
+
 version = mod_version
 group = mod_group_id
 
@@ -43,6 +51,7 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
 			minecraft_version      : minecraft_version,
 			minecraft_version_range: minecraft_version_range,
 			neo_version            : neo_version,
+			neo_version_range      : neo_version_range,
 			mod_id                 : mod_id,
 			mod_name               : mod_name,
 			mod_license            : mod_license,
