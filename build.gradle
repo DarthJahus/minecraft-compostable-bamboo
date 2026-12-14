@@ -17,7 +17,7 @@ version = mod_version
 group = mod_group_id
 
 base {
-	archivesName = mod_id
+	archivesName = archive_base_name
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
@@ -66,6 +66,10 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
 }
 sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
+
+java {
+	// withSourcesJar()
+}
 
 tasks.named('jar', Jar).configure {
 	archiveClassifier.set('neoforge')
